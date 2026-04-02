@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Receitas Cetog&ecirc;nicas &mdash; Camila Monteiro</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #FAF7F2;
+    color: #2D2D2D;
+    line-height: 1.7;
+  }
+
+  /* ========== COVER PAGE ========== */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    background: linear-gradient(160deg, #2D4A2D 0%, #3A5F3A 40%, #4A7A4A 100%);
+    color: #FAF7F2;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: -80px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .cover-badge {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.5);
+    margin-bottom: 30px;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover .subtitle {
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(250,247,242,0.75);
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-line {
+    width: 60px;
+    height: 2px;
+    background: rgba(250,247,242,0.3);
+    margin: 0 auto 40px;
+  }
+
+  .cover-info {
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(250,247,242,0.6);
+    line-height: 2;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-footer {
+    position: absolute;
+    bottom: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.25);
+  }
+
+  /* ========== NAVIGATION ========== */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #2D4A2D;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-bar a {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(250,247,242,0.6);
+    text-decoration: none;
+    padding: 16px 18px;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav-bar a:hover {
+    color: #FAF7F2;
+    border-bottom-color: rgba(250,247,242,0.4);
+  }
+
+  /* ========== MAIN CONTENT ========== */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+  }
+
+  /* ========== SECTION HEADERS ========== */
+  .section-header {
+    margin: 70px 0 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(45,74,45,0.15);
+  }
+
+  .section-header:first-child {
+    margin-top: 0;
+  }
+
+  .section-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #2D4A2D;
+    margin-bottom: 6px;
+  }
+
+  .section-header p {
+    font-size: 15px;
+    color: #888;
+    font-weight: 400;
+  }
+
+  /* ========== RECIPE CARDS ========== */
+  .recipe-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    border: 1px solid rgba(45,74,45,0.06);
+    transition: box-shadow 0.2s;
+  }
+
+  .recipe-card:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  }
+
+  .recipe-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    background: #2D4A2D;
+    color: #FAF7F2;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .recipe-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #2D4A2D;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .recipe-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #2D4A2D;
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+
+  .recipe-card h4:first-of-type {
+    margin-top: 0;
+  }
+
+  .recipe-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .recipe-card ul li {
+    padding: 4px 0 4px 20px;
+    position: relative;
+    font-size: 15px;
+    color: #444;
+  }
+
+  .recipe-card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7BA37B;
+  }
+
+  .recipe-card .preparo {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+  }
+
+  .recipe-macros {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 16px;
+    background: rgba(45,74,45,0.06);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2D4A2D;
+  }
+
+  .recipe-card .sub-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2D4A2D;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+
+  /* ========== INFO BOXES ========== */
+  .info-box {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    border-left: 4px solid #2D4A2D;
+  }
+
+  .info-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #2D4A2D;
+    margin-bottom: 16px;
+  }
+
+  .info-box p, .info-box li {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+  }
+
+  .info-box ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .info-box ul li {
+    padding: 3px 0 3px 20px;
+    position: relative;
+  }
+
+  .info-box ul li::before {
+    content: '\2713';
+    position: absolute;
+    left: 0;
+    color: #2D4A2D;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .info-box .highlight {
+    font-weight: 700;
+    color: #2D4A2D;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+
+  .tag-green { background: rgba(45,74,45,0.1); color: #2D4A2D; }
+  .tag-amber { background: rgba(180,130,50,0.12); color: #8B6914; }
+
+  /* ========== PRODUCT IMAGE ========== */
+  .info-box-with-img {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+
+  .product-img {
+    width: 140px;
+    min-width: 140px;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #f5f5f5;
+    padding: 8px;
+  }
+
+  .info-box-text {
+    flex: 1;
+  }
+
+  @media (max-width: 600px) {
+    .info-box-with-img {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .product-img {
+      width: 120px;
+      min-width: 120px;
+      height: 120px;
+    }
+  }
+
+
+  /* ========== FOOTER ========== */
+  .page-footer {
+    text-align: center;
+    padding: 40px;
+    color: rgba(45,74,45,0.3);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ========== PRINT ========== */
+  @media print {
+    .nav-bar { display: none; }
+    .cover { min-height: auto; padding: 80px 40px; page-break-after: always; }
+    .recipe-card, .info-box, .note-item { break-inside: avoid; box-shadow: none; border: 1px solid #eee; }
+    .section-header { page-break-before: always; }
+    .section-header:first-child { page-break-before: auto; }
+    body { background: #fff; }
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 600px) {
+    .cover h1 { font-size: 36px; }
+    .content { padding: 40px 20px 80px; }
+    .recipe-card, .info-box { padding: 24px 20px; }
+    .section-header h2 { font-size: 28px; }
+    .nav-bar { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<div class="cover">
+  <div class="cover-badge">M&eacute;todo MCM</div>
+  <h1>Receitas para Camila Monteiro</h1>
+  <p class="subtitle">23 combinac&otilde;es para variar o card&aacute;pio</p>
+  <div class="cover-line"></div>
+  <div class="cover-info">
+    Animal-Based &bull; Low Carb &bull; Alta Gordura<br>
+    Elaborado em abril de 2026
+  </div>
+  <div class="cover-footer">Ingrid Eloy &bull; Nutricionista Cl&iacute;nica</div>
+</div>
+
+<!-- ==================== NAVIGATION ==================== -->
+<div class="nav-bar">
+  <a href="#cafe">Caf&eacute; da Manh&atilde;</a>
+  <a href="#almoco">Almo&ccedil;o</a>
+  <a href="#lanche">Lanche da Tarde</a>
+  <a href="#jantar">Jantar</a>
+  <a href="#suplementos">Whey &amp; Granola</a>
+
+</div>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<div class="content">
+
+  <!-- ========== CAF&Eacute; DA MANH&Atilde; ========== -->
+  <div class="section-header" id="cafe">
+    <div class="section-icon">&#9749;</div>
+    <h2>Caf&eacute; da Manh&atilde;</h2>
+    <p>Op&ccedil;&otilde;es r&aacute;pidas e pr&aacute;ticas para come&ccedil;ar o dia</p>
+  </div>
+
+  <!-- Receita 1 -->
+  <div class="recipe-card">
+    <div class="recipe-number">1</div>
+    <h3>Iogurte Natural com Morango Derretido e Granola Keto</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>1 pote de iogurte natural integral (170g), sem a&ccedil;&uacute;car</li>
+      <li>5 a 6 morangos</li>
+      <li>1 colher de ch&aacute; de eritritol (opcional)</li>
+      <li>3 colheres de sopa de granola keto Hart's Natural (cerca de 30g)</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Pica os morangos, coloca numa panelinha com o eritritol, fogo baixo 3 minutos at&eacute; soltar o suco e desmanchar parcialmente. Deixa esfriar. Coloca o iogurte no bowl, despeja o morango derretido por cima, finaliza com a granola. Come na hora para manter a croc&acirc;ncia.</p>
+    <div class="recipe-macros">~10g carb l&iacute;quido &bull; 16g gordura &bull; 10g prote&iacute;na</div>
+  </div>
+
+  <!-- Receita 2 -->
+  <div class="recipe-card">
+    <div class="recipe-number">2</div>
+    <h3>Bolo de Caneca com Whey DUX</h3>
+    <span class="tag tag-green">Pronto em 3 minutos</span>
+    <span class="tag tag-green">P&oacute;s-treino</span>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>1 ovo</li>
+      <li>2 colheres de sopa de whey DUX Fresh Whey (chocolate e avel&atilde; ou baunilha)</li>
+      <li>1 colher de sopa de manteiga derretida</li>
+      <li>1 colher de ch&aacute; de fermento em p&oacute;</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Mistura tudo na caneca com um garfo. Microondas 1 minuto e 30 segundos. Coloca uma fatia de manteiga por cima enquanto est&aacute; quente.</p>
+    <div class="recipe-macros">~3g carb &bull; 18g gordura &bull; 24g prote&iacute;na</div>
+  </div>
+
+  <!-- Receita 3 -->
+  <div class="recipe-card">
+    <div class="recipe-number">3</div>
+    <h3>Panqueca Doce de Cream Cheese com Morango</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>2 ovos</li>
+      <li>2 colheres de sopa de cream cheese</li>
+      <li>1 colher de ch&aacute; de eritritol</li>
+      <li>Manteiga para frigideira</li>
+    </ul>
+    <p class="sub-label">Calda:</p>
+    <ul>
+      <li>6 morangos picados + 1 colher de ch&aacute; de eritritol</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Bate ovos + cream cheese + eritritol no liquidificador. Faz panquecas pequenas na frigideira com manteiga, fogo baixo. Empilha e joga a calda por cima. Para a calda: aquece os morangos picados com eritritol numa panelinha at&eacute; desmancharem (3 minutos).</p>
+    <div class="recipe-macros">Rende 4 panquecas &bull; ~5g carb &bull; 28g gordura &bull; 16g prote&iacute;na</div>
+  </div>
+
+  <!-- Receita 4 -->
+  <div class="recipe-card">
+    <div class="recipe-number">4</div>
+    <h3>Bacon Egg Cups (Copinhos de Bacon com Ovo)</h3>
+    <span class="tag tag-green">Meal prep</span>
+    <span class="tag tag-green">Leva pro trabalho</span>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>6 fatias de bacon</li>
+      <li>6 ovos</li>
+      <li>Queijo parmesão ralado, sal, pimenta</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Forra cada espaço da forma de muffin com uma fatia de bacon, formando um copinho. Quebra um ovo dentro de cada. Polvilha parmesão. Forno 180&deg;C por 12 a 15 minutos. D&aacute; para preparar no domingo e levar pro trabalho a semana toda.</p>
+  </div>
+
+  <!-- Receita 5 -->
+  <div class="recipe-card">
+    <div class="recipe-number">5</div>
+    <h3>Omelete de 4 Ovos com Queijo Brie e Tomate Seco</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>4 ovos</li>
+      <li>60g de queijo brie fatiado</li>
+      <li>4 tomates secos picados (conservados em azeite)</li>
+      <li>Manteiga, sal, pimenta do reino</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Bate os ovos com sal e pimenta. Frigideira com manteiga em fogo m&eacute;dio-baixo. Quando firmar nas bordas, coloca brie e tomate seco de um lado, dobra. Tampa 2 minutos para o queijo derreter.</p>
+  </div>
+
+  <!-- ========== ALMO&Ccedil;O ========== -->
+  <div class="section-header" id="almoco">
+    <div class="section-icon">&#127860;</div>
+    <h2>Almo&ccedil;o</h2>
+    <p>Pratos principais com bastante gordura e prote&iacute;na, incluindo op&ccedil;&otilde;es com legumes low carb</p>
+  </div>
+
+  <!-- Receita 6 -->
+  <div class="recipe-card">
+    <div class="recipe-number">6</div>
+    <h3>Hamb&uacute;rguer de Costela com Queijo Coalho Grelhado</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>200g de carne de costela mo&iacute;da (pede no a&ccedil;ougue)</li>
+      <li>Sal, pimenta do reino</li>
+      <li>2 fatias grossas de queijo coalho</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Frigideira de ferro bem quente com banha, sela 3 minutos de cada lado. Grelha o queijo coalho na mesma frigideira. Monta: hamb&uacute;rguer + queijo coalho + fio de azeite.</p>
+  </div>
+
+  <!-- Receita 7 -->
+  <div class="recipe-card">
+    <div class="recipe-number">7</div>
+    <h3>Frango Crocante na Farinha de Parmes&atilde;o</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>2 fil&eacute;s de frango (cerca de 300g)</li>
+      <li>50g de parmes&atilde;o ralado fino</li>
+      <li>1 ovo batido</li>
+      <li>Sal, alho em p&oacute;, p&aacute;prica</li>
+      <li>Banha para fritar</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Tempera o frango, passa no ovo e depois no parmes&atilde;o ralado. Frita na banha em fogo m&eacute;dio at&eacute; dourar dos dois lados.</p>
+  </div>
+
+  <!-- Receita 8 -->
+  <div class="recipe-card">
+    <div class="recipe-number">8</div>
+    <h3>Alm&ocirc;ndegas Recheadas com Provolone ao Molho de Tomate</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>400g de carne mo&iacute;da</li>
+      <li>1 ovo</li>
+      <li>Cubos de provolone</li>
+      <li>1 lata de tomate pelado + alho + azeite + manjeric&atilde;o</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Faz alm&ocirc;ndegas com provolone no centro. Para o molho: refoga alho no azeite, joga tomate pelado, esmaga, tempera. Coloca alm&ocirc;ndegas cruas no molho, tampa, 20 minutos fogo baixo. O queijo derrete por dentro.</p>
+  </div>
+
+  <!-- Receita 9 -->
+  <div class="recipe-card">
+    <div class="recipe-number">9</div>
+    <h3>Peixe com Crosta de Parmes&atilde;o e Manteiga de Ervas</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>2 fil&eacute;s de peixe branco (til&aacute;pia, linguado)</li>
+      <li>3 colheres de sopa de parmes&atilde;o ralado</li>
+      <li>1 colher de sopa de manteiga + alho + salsinha</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Cobre os fil&eacute;s com parmes&atilde;o. Forno 200&deg;C por 12 minutos. Derrete manteiga com alho e salsinha, despeja por cima ao servir.</p>
+  </div>
+
+  <!-- Receita 10 -->
+  <div class="recipe-card">
+    <div class="recipe-number">10</div>
+    <h3>Salm&atilde;o na Manteiga com Lim&atilde;o Siciliano</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>2 postas de salm&atilde;o (cerca de 200g cada)</li>
+      <li>2 colheres de sopa de manteiga</li>
+      <li>1/2 lim&atilde;o siciliano em rodelas finas</li>
+      <li>Alcaparras, sal, pimenta</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Frigideira quente com manteiga, salm&atilde;o com pele para baixo, 4 minutos. Vira, mais 3 minutos. Nos &uacute;ltimos 2 minutos joga rodelas de lim&atilde;o e alcaparras, banha o peixe com a manteiga da panela usando uma colher.</p>
+  </div>
+
+  <!-- Receita 11 -->
+  <div class="recipe-card">
+    <div class="recipe-number">11</div>
+    <h3>Carne de Panela com Ab&oacute;bora Caboti&aacute; e Bacon</h3>
+    <span class="tag tag-green">Rende para 2 refei&ccedil;&otilde;es</span>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>500g de ac&eacute;m ou paleta em cubos</li>
+      <li>150g de ab&oacute;bora caboti&aacute; em cubos (quantidade controlada)</li>
+      <li>4 fatias de bacon picado</li>
+      <li>Alho, cebola, sal, louro</li>
+      <li>1 colher de sopa de banha</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Refoga bacon na press&atilde;o, sela a carne na gordura, junta temperos e &aacute;gua. Press&atilde;o 25 minutos. Abre, coloca ab&oacute;bora, 10 minutos sem press&atilde;o. Bacon crocante por cima. Rende para almo&ccedil;o e jantar.</p>
+  </div>
+
+  <!-- Receita 12 -->
+  <div class="recipe-card">
+    <div class="recipe-number">12</div>
+    <h3>Quiche Proteica de Cottage (Sem Massa)</h3>
+    <span class="tag tag-green">Rica em prote&iacute;na</span>
+    <span class="tag tag-green">Rende para 2 refei&ccedil;&otilde;es</span>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>2 x&iacute;caras de cottage</li>
+      <li>6 ovos</li>
+      <li>1 x&iacute;cara de queijo minas padr&atilde;o ou meia cura ralado</li>
+      <li>1 x&iacute;cara de espinafre picado</li>
+      <li>1/4 x&iacute;cara de cebola picada</li>
+      <li>1/2 x&iacute;cara de frango defumado desfiado</li>
+      <li>1/2 colher de ch&aacute; de sal</li>
+      <li>1/4 colher de ch&aacute; de pimenta-do-reino</li>
+      <li>1/4 colher de ch&aacute; de alho em p&oacute;</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Pr&eacute;-aquecer o forno a 190&deg;C. Untar uma forma m&eacute;dia (tipo torta ou refrat&aacute;rio). Bater o cottage com os ovos no liquidificador at&eacute; ficar homog&ecirc;neo. Misturar o queijo ralado, incorporar o espinafre, a cebola, o frango desfiado, sal, pimenta e alho. Despejar na forma e levar ao forno por 35 a 40 minutos, at&eacute; ficar firme e levemente dourada.</p>
+  </div>
+
+  <!-- Receita 13 -->
+  <div class="recipe-card">
+    <div class="recipe-number">13</div>
+    <h3>Abobrinha Recheada com Carne Mo&iacute;da Gratinada</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>2 abobrinhas m&eacute;dias cortadas ao meio no comprimento</li>
+      <li>250g de carne mo&iacute;da</li>
+      <li>1 tomate picado</li>
+      <li>Alho, cebola, sal, p&aacute;prica</li>
+      <li>100g de mu&ccedil;arela ralada</li>
+      <li>1 colher de sopa de banha ou azeite</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Escava as abobrinhas com uma colher, formando barquinhas. Refoga a carne mo&iacute;da com alho, cebola, tomate, sal e p&aacute;prica. Preenche cada barquinha com a carne. Cobre com mu&ccedil;arela ralada. Forno 200&deg;C por 20 minutos at&eacute; o queijo gratinar. A abobrinha tem apenas 2g de carb l&iacute;quido por 100g.</p>
+    <div class="recipe-macros">Por barquinha: ~4g carb l&iacute;quido &bull; 18g gordura &bull; 22g prote&iacute;na</div>
+  </div>
+
+  <!-- Receita 14 -->
+  <div class="recipe-card">
+    <div class="recipe-number">14</div>
+    <h3>Couve-Flor Gratinada com Bacon e Creme de Queijo</h3>
+    <span class="tag tag-green">Substitui mac &amp; cheese</span>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>1 couve-flor m&eacute;dia cortada em floretes</li>
+      <li>4 fatias de bacon picado</li>
+      <li>200ml de creme de leite fresco</li>
+      <li>100g de cream cheese</li>
+      <li>80g de parmes&atilde;o ralado</li>
+      <li>Sal, pimenta, noz-moscada</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Cozinha a couve-flor no vapor at&eacute; ficar al dente (8 minutos), escorre bem. Frita o bacon at&eacute; crocante, reserva. Na mesma panela, aquece o creme de leite com cream cheese e metade do parmes&atilde;o at&eacute; formar um molho cremoso. Tempera com sal, pimenta e noz-moscada. Mistura a couve-flor no molho, despeja num refrat&aacute;rio. Espalha o bacon e o restante do parmes&atilde;o por cima. Forno 200&deg;C por 15 minutos at&eacute; gratinar. Couve-flor tem apenas 3g de carb l&iacute;quido por 100g.</p>
+    <div class="recipe-macros">Por por&ccedil;&atilde;o (1/3): ~6g carb l&iacute;quido &bull; 32g gordura &bull; 18g prote&iacute;na</div>
+  </div>
+
+  <!-- ========== LANCHE DA TARDE ========== -->
+  <div class="section-header" id="lanche">
+    <div class="section-icon">&#127855;</div>
+    <h2>Lanche da Tarde</h2>
+    <p>Op&ccedil;&otilde;es doces e salgadas para matar a fome entre as refei&ccedil;&otilde;es</p>
+  </div>
+
+  <!-- Receita 15 -->
+  <div class="recipe-card">
+    <div class="recipe-number">15</div>
+    <h3>Brigadeiro Keto de Panela</h3>
+    <span class="tag tag-green">Meal prep</span>
+    <span class="tag tag-green">Leva pro trabalho</span>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>100g de cream cheese (temperatura ambiente)</li>
+      <li>2 colheres de sopa de cacau em p&oacute; 100%</li>
+      <li>2 colheres de sopa de eritritol</li>
+      <li>1 colher de sopa de manteiga</li>
+      <li>1 pitada de sal</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Tudo na panela em fogo baixo, mexe at&eacute; soltar do fundo (5 minutos). Esfria, enrola bolinhas, passa em cacau ou coco ralado. Faz no domingo, guarda na geladeira, leva pro trabalho.</p>
+    <div class="recipe-macros">Rende 8 brigadeiros &bull; ~1g carb cada &bull; 6g gordura cada</div>
+  </div>
+
+  <!-- Receita 16 -->
+  <div class="recipe-card">
+    <div class="recipe-number">16</div>
+    <h3>Sorvete R&aacute;pido de Abacate com Cacau</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>1/2 abacate maduro (cerca de 100g)</li>
+      <li>2 colheres de sopa de cacau em p&oacute; 100%</li>
+      <li>1 colher de sopa de eritritol</li>
+      <li>3 colheres de sopa de creme de leite fresco</li>
+      <li>1 pitada de sal</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Bate tudo no processador at&eacute; ficar cremoso. Come na hora (textura de mousse) ou leva ao freezer 2 horas, mexendo com garfo a cada 30 minutos.</p>
+    <div class="recipe-macros">~8g carb l&iacute;quido &bull; 24g gordura</div>
+  </div>
+
+  <!-- Receita 17 -->
+  <div class="recipe-card">
+    <div class="recipe-number">17</div>
+    <h3>Goiabada Keto com Queijo B&uacute;fala</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>2 goiabas vermelhas maduras (cerca de 200g), picadas</li>
+      <li>2 colheres de sopa de eritritol</li>
+      <li>1 colher de sopa de manteiga</li>
+      <li>Suco de meio lim&atilde;o</li>
+      <li>Queijo mu&ccedil;arela de b&uacute;fala fatiada</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Cozinha a goiaba com eritritol e lim&atilde;o em fogo baixo at&eacute; desmanchar (15 minutos). Adiciona manteiga, mexe at&eacute; consist&ecirc;ncia de geleia grossa. Serve morno com fatias de b&uacute;fala.</p>
+    <div class="recipe-macros">Com queijo: ~10g carb &bull; 18g gordura</div>
+  </div>
+
+  <!-- Receita 18 -->
+  <div class="recipe-card">
+    <div class="recipe-number">18</div>
+    <h3>Bolinho de Carne com Cora&ccedil;&atilde;o de Mu&ccedil;arela</h3>
+    <span class="tag tag-green">Congela bem</span>
+    <span class="tag tag-green">Leva pro trabalho</span>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>300g de carne mo&iacute;da</li>
+      <li>1 ovo</li>
+      <li>Sal, alho, cebola ralada</li>
+      <li>Cubos de mu&ccedil;arela (1cm)</li>
+      <li>Banha para fritar</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Tempera a carne, faz bolinhas com cubo de mu&ccedil;arela no centro, fecha bem. Frita na banha. D&aacute; para preparar e congelar, fritando na hora.</p>
+  </div>
+
+  <!-- ========== JANTAR ========== -->
+  <div class="section-header" id="jantar">
+    <div class="section-icon">&#127769;</div>
+    <h2>Jantar</h2>
+    <p>Receitas pr&aacute;ticas e r&aacute;pidas para o final do dia</p>
+  </div>
+
+  <!-- Receita 19 -->
+  <div class="recipe-card">
+    <div class="recipe-number">19</div>
+    <h3>Omelete de Forno com Bacon e Cream Cheese</h3>
+    <span class="tag tag-green">Pr&aacute;tica: s&oacute; colocar no forno</span>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>6 ovos</li>
+      <li>4 fatias de bacon picado</li>
+      <li>2 colheres de sopa de cream cheese</li>
+      <li>Sal, cebolinha picada</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Frita o bacon. Bate os ovos com sal, despeja numa forma untada com manteiga. Distribui bacon e pedacinhos de cream cheese por cima. Forno 180&deg;C por 15 minutos.</p>
+  </div>
+
+  <!-- Receita 20 -->
+  <div class="recipe-card">
+    <div class="recipe-number">20</div>
+    <h3>Espetinho de Frango com Bacon Enrolado</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>300g de sobrecoxa em cubos</li>
+      <li>6 fatias de bacon</li>
+      <li>Manteiga derretida com alho para pincelar</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Enrola cada cubo numa meia fatia de bacon, espeta no palito. Pincela manteiga de alho. Airfryer 180&deg;C por 15 minutos ou forno 200&deg;C por 20 minutos.</p>
+  </div>
+
+  <!-- Receita 21 -->
+  <div class="recipe-card">
+    <div class="recipe-number">21</div>
+    <h3>Torta de Frigideira (Sem Forno, 10 Minutos)</h3>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li><strong>Massa:</strong> 3 ovos + 2 colheres de sopa de cream cheese + sal</li>
+      <li><strong>Recheio:</strong> Frango desfiado refogado + mu&ccedil;arela ralada</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Despeja metade da massa na frigideira com manteiga, fogo baixo. Coloca recheio, cobre com o resto da massa. Tampa, 5 minutos. Vira com prato, mais 3 minutos do outro lado.</p>
+  </div>
+
+  <!-- Receita 22 -->
+  <div class="recipe-card">
+    <div class="recipe-number">22</div>
+    <h3>Crepioca Keto (Wrap de Ovo) com Carne Desfiada</h3>
+    <span class="tag tag-green">Aproveita sobras</span>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>2 ovos</li>
+      <li>1 colher de sopa de cream cheese</li>
+      <li>Recheio: carne desfiada, queijo ralado, tomate picado</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Bate ovos com cream cheese, faz "crepe" fina na frigideira com manteiga. Quando firmar, coloca recheio de um lado, dobra. D&aacute; para usar sobra de carne do almo&ccedil;o.</p>
+  </div>
+
+  <!-- Receita 23 -->
+  <div class="recipe-card">
+    <div class="recipe-number">23</div>
+    <h3>Bowl de Carne Mo&iacute;da com Ovo Frito e Abacate</h3>
+    <span class="tag tag-green">P&oacute;s-treino noturno</span>
+    <h4>Ingredientes</h4>
+    <ul>
+      <li>150g de carne mo&iacute;da refogada com sal, alho e p&aacute;prica</li>
+      <li>2 ovos fritos na manteiga (gema mole)</li>
+      <li>1/4 de abacate fatiado</li>
+      <li>Queijo ralado por cima</li>
+    </ul>
+    <h4>Preparo</h4>
+    <p class="preparo">Monta no prato: carne embaixo, ovos com gema escorrendo, abacate do lado, queijo. R&aacute;pido e saciedade brutal. Perfeito para noite de treino.</p>
+  </div>
+
+  <!-- ========== SUPLEMENTOS ========== -->
+  <div class="section-header" id="suplementos">
+    <div class="section-icon">&#127942;</div>
+    <h2>Whey Protein &amp; Granola Keto</h2>
+    <p>Op&ccedil;&otilde;es verificadas, sem ado&ccedil;antes e corantes artificiais</p>
+  </div>
+
+  <div class="info-box">
+    <div class="info-box-with-img">
+      <img class="product-img" src="https://duxnutrition.vtexassets.com/arquivos/ids/168467/DUX-POTES-CINZA-BRANCO-0032-DUX-REBRANDING-FW-CHOCOLATE-AVELA-900-G-SHOT-1-PNG-png.jpg" alt="DUX Fresh Whey Chocolate e Avel&atilde;">
+      <div class="info-box-text">
+        <h3>DUX Fresh Whey</h3>
+        <ul>
+          <li><span class="highlight">20g de prote&iacute;na</span> por dose (30g)</li>
+          <li>Blend de whey concentrado, isolado e hidrolisado</li>
+          <li>Ado&ccedil;ante: stevia + taumatina (zero sucralose, zero acesulfame-K)</li>
+          <li>Aromas naturais, frutas liofilizadas, sem corantes artificiais</li>
+          <li>Sabores: chocolate e avel&atilde;, baunilha, maracuj&aacute;, frutas vermelhas, coco e abacaxi</li>
+          <li>Cont&eacute;m lactose. Pode conter tra&ccedil;os de castanhas, amendoim e soja.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-box-with-img">
+      <img class="product-img" src="https://emporioquatroestrelas.vteximg.com.br/arquivos/ids/228439/H-I-WHEY-ESSENTIAL-LATA.jpg" alt="Essential Nutrition H.I. Whey">
+      <div class="info-box-text">
+        <h3>Essential Nutrition H.I. Whey</h3>
+        <ul>
+          <li><span class="highlight">22g de prote&iacute;na</span> por dose (25g), com 5,1g de BCAA</li>
+          <li>Apenas 2 ingredientes: whey hidrolisado + whey isolado</li>
+          <li>Vers&atilde;o sem sabor: zero ado&ccedil;ante, zero aroma, zero carboidrato</li>
+          <li>Vers&otilde;es com sabor (Vanilla Whey, Cacao Whey): usam stevia e ingredientes naturais</li>
+          <li>Dispon&iacute;vel em farm&aacute;cias (Drogasil, Droga Raia) e no site essentialnutrition.com.br</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-box-with-img">
+      <img class="product-img" src="https://australiavibes.com.br/cdn/shop/files/2000x2000_Australia_Granola_Keto_Original_grande.png?v=1774023244" alt="Hart's Natural Australia Granola Keto">
+      <div class="info-box-text">
+        <h3>Hart's Natural Australia &mdash; Granola Keto</h3>
+        <ul>
+          <li><span class="highlight">4,8g de carb l&iacute;quido</span> por por&ccedil;&atilde;o de 40g (1/2 x&iacute;cara)</li>
+          <li>186 kcal &bull; 15g gordura &bull; 3,2g prote&iacute;na &bull; 8,2g fibra</li>
+          <li>Ingredientes: castanha de caju, coco, am&ecirc;ndoas, semente de ab&oacute;bora, linha&ccedil;a, chia, fibra de chic&oacute;ria, &oacute;leo de coco, baunilha, sal marinho</li>
+          <li>Zero a&ccedil;&uacute;car adicionado, sem gr&atilde;os, sem gl&uacute;ten, 100% natural</li>
+          <li>Sabores: Original, Morango Vanilla, Pa&ccedil;oca</li>
+          <li>Vende no P&atilde;o de A&ccedil;&uacute;car, Zona Cerealista e online</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<!-- ========== FOOTER ========== -->
+<div class="page-footer">
+  Ingrid Eloy &bull; Nutricionista Cl&iacute;nica &bull; M&eacute;todo MCM &bull; Abril 2026
+</div>
+
+</body>
+</html>
